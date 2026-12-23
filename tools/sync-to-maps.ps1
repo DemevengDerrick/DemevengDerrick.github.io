@@ -4,8 +4,8 @@
     so https://demevengderrick.github.io/ and https://demevengderrick.github.io/maps/ serve the same page.
 
 .DESCRIPTION
-    This repo is the source of truth. The script mirrors index.html, css/, js/, images/brand,
-    images/projects, images/archive and the CV PDF. It does NOT touch maps-only files (the large root .jpg/.png maps,
+    This repo is the source of truth. The script mirrors index.html, css/, js/, data/, fonts/, images/brand,
+    images/thumbs, images/projects, and images/archive. It does NOT touch maps-only files (the large root .jpg/.png maps,
     README, drawio files) and does not copy robots.txt / sitemap.xml: crawlers only read those at
     the domain root, which this repo already serves.
 
@@ -27,8 +27,8 @@ if (-not (Test-Path (Join-Path $dst '.git'))) {
     throw "'$dst' is not a git repository. Point -MapsPath at your local clone of DemevengDerrick/maps."
 }
 
-$files = @('index.html', 'CV_Derrick_Demeven_Spatial_Data_Scientist.pdf', '.nojekyll')
-$dirs = @('css', 'js', 'images\brand', 'images\projects', 'images\archive')
+$files = @('index.html', '.nojekyll')
+$dirs = @('css', 'js', 'data', 'fonts', 'images\thumbs', 'images\brand', 'images\projects', 'images\archive')
 
 foreach ($f in $files) {
     Copy-Item -LiteralPath (Join-Path $src $f) -Destination (Join-Path $dst $f) -Force

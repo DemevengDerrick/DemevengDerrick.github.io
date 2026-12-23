@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Derrick Demeveng | Spatial Data Scientist · Data Engineer · Data Analyst</title>
-    <meta name="title" content="Derrick Demeveng | Spatial Data Scientist · Data Engineer · Data Analyst">
-    <meta name="description" content="Derrick Demeveng, MEng, MSc: spatial data scientist at the intersection of population, climate change and service accessibility analytics, also working as a data engineer and data analyst with close to a decade turning geospatial data into public health and population intelligence for UNFPA, WHO, the World Bank, GIZ and the Gates Foundation. Based in Ottawa, Canada.">
-    <meta name="keywords" content="Derrick Demeveng, Derrick Chefor Ymele Demeveng, Spatial Data Scientist, Data Engineer, Data Analyst, GIS, Geospatial Analyst, Spatial Epidemiology, Public Health, UNFPA, WHO, PostGIS, Python, R, Power BI, ArcGIS, QGIS, Ottawa, Canada">
+    <meta name="description" content="Spatial data scientist at UNFPA, previously WHO Africa. Accessibility models, data pipelines and maps for public health and population programmes. Ottawa, Canada.">
     <meta name="author" content="Derrick Chefor Ymele Demeveng">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://demevengderrick.github.io/">
@@ -16,12 +14,15 @@
     <meta property="og:url" content="https://demevengderrick.github.io/">
     <meta property="og:title" content="Derrick Demeveng | Spatial Data Scientist · Data Engineer · Data Analyst">
     <meta property="og:description" content="Close to a decade turning spatial data into public health and population intelligence. Based in Ottawa, Canada.">
-    <meta property="og:image" content="https://demevengderrick.github.io/images/brand/me.jpg">
+    <meta property="og:image" content="https://demevengderrick.github.io/images/brand/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Derrick Demeveng, MEng, MSc. Spatial Data Scientist.">
     <meta property="og:site_name" content="Derrick Demeveng">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:creator" content="@demeveng">
     <meta name="twitter:title" content="Derrick Demeveng | Spatial Data Scientist · Data Engineer · Data Analyst">
-    <meta name="twitter:image" content="https://demevengderrick.github.io/images/brand/me.jpg">
+    <meta name="twitter:image" content="https://demevengderrick.github.io/images/brand/og.jpg">
 
     <meta name="geo.region" content="CA-ON">
     <meta name="geo.placename" content="Ottawa">
@@ -43,9 +44,9 @@
         "worksFor": { "@type": "Organization", "name": "UNFPA", "url": "https://www.unfpa.org" },
         "alumniOf": [
             { "@type": "CollegeOrUniversity", "name": "Pennsylvania State University" },
-            { "@type": "CollegeOrUniversity", "name": "Massachusetts Institute of Technology" },
             { "@type": "CollegeOrUniversity", "name": "National Advanced School of Public Works (ENSTP)" }
         ],
+        "hasCredential": { "@type": "EducationalOccupationalCredential", "credentialCategory": "Professional Certificate", "name": "Data Engineering", "recognizedBy": { "@type": "CollegeOrUniversity", "name": "Massachusetts Institute of Technology" } },
         "knowsAbout": ["Spatial Data Science", "Data Engineering", "Data Analysis", "GIS", "Spatial Epidemiology", "Accessibility Modelling", "PostGIS", "Python", "R", "Power BI", "ArcGIS", "QGIS"],
         "address": { "@type": "PostalAddress", "addressLocality": "Ottawa", "addressRegion": "Ontario", "addressCountry": "Canada" },
         "sameAs": [
@@ -60,291 +61,621 @@
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%232e343b'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='30' fill='%234cc9a6'>DD</text></svg>">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
+    <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
-
-    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+    <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Preloader -->
-    <div class="preloader" aria-hidden="true">
-        <div class="preloader-inner">
-            <span class="preloader-count">0</span>
-            <span class="preloader-label mono">Loading spatial layers</span>
-        </div>
-    </div>
-
-    <div class="cursor" aria-hidden="true"><span class="cursor-label"></span></div>
-
-    <!-- Navigation -->
-    <header class="nav">
-        <a href="#home" class="nav-logo" aria-label="Derrick Demeveng, home">DD<span>©</span></a>
-        <nav class="nav-links" aria-label="Primary">
-            <a href="#all-work" data-text="Work">Work</a>
-            <a href="#disciplines" data-text="Disciplines">Disciplines</a>
-            <a href="#experience" data-text="Experience">Experience</a>
-            <a href="#research" data-text="Research">Research</a>
-            <a href="#contact" data-text="Contact">Contact</a>
-        </nav>
-        <a href="CV_Derrick_Demeven_Spatial_Data_Scientist.pdf" class="nav-cv mono" download>CV ↓</a>
-        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-            <span></span><span></span>
-        </button>
-    </header>
-
-    <div class="menu" id="menu" aria-hidden="true">
-        <nav aria-label="Mobile">
-            <a href="#all-work">Work</a>
-            <a href="#disciplines">Disciplines</a>
+    <header class="nav" id="nav">
+        <a href="#home" class="nav-logo" aria-label="Derrick Demeveng, home">DD</a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+        <nav id="menu" aria-label="Primary">
+            <a href="#about">About</a>
+            <a href="#model">Live model</a>
+            <a href="#work">Work</a>
             <a href="#experience">Experience</a>
             <a href="#research">Research</a>
             <a href="#contact">Contact</a>
         </nav>
-        <div class="menu-foot mono">
-            <a href="mailto:demeveng@gmail.com">demeveng@gmail.com</a>
-            <span>Ottawa, Canada</span>
-        </div>
-    </div>
+    </header>
 
     <main id="main">
 
-        <!-- Hero -->
-        <section id="home" class="hero section-dark">
-            <canvas class="hero-canvas" aria-hidden="true"></canvas>
-            <div class="hero-inner">
-                <p class="eyebrow mono hero-eyebrow"><span class="dot"></span> Available for collaborations · Ottawa, Canada</p>
-                <h1 class="hero-name">
-                    <span class="line"><span class="line-inner">Derrick</span></span>
-                    <span class="line"><span class="line-inner">Demeveng</span></span>
-                    <span class="line line-creds"><span class="line-inner hero-creds">MEng, MSc</span></span>
+        <section id="home" class="hero dark">
+            <div class="hero-text">
+                <h1>
+                    <span class="line"><span>Derrick</span></span>
+                    <span class="line"><span>Demeveng</span></span>
+                    <span class="line creds"><span>MEng, MSc</span></span>
                 </h1>
                 <p class="hero-title">Spatial Data Scientist at the intersection of <em>population</em>, <em>climate change</em> and <em>service accessibility</em> analytics</p>
-                <div class="hero-meta">
-                    <p class="hero-role">
-                        <span class="mono">I work as a</span>
-                        <span class="role-rotator" aria-live="polite">
-                            <span class="role-word role-spatial is-active">Spatial Data Scientist</span>
-                            <span class="role-word role-engineer">Data Engineer</span>
-                            <span class="role-word role-analyst">Data Analyst</span>
-                        </span>
-                    </p>
-                    <p class="hero-lede">Close to a decade turning spatial data into public health and population intelligence, from polio surveillance across 47 countries to population and climate-exposure analytics in 120+.</p>
-                    <p class="hero-clients mono">Delivered for <span>UNFPA</span> · <span>WHO</span> · <span>World Bank</span> · <span>GIZ</span> · <span>Gates Foundation</span></p>
-                </div>
+                <p class="hero-lede">Programme Specialist at <b>UNFPA</b>, previously at <b>WHO's Regional Office for Africa</b>. Close to a decade turning spatial data into public health and population intelligence.</p>
+                <p class="actions">
+                    <a href="#work" class="btn btn-accent">See the work</a>
+                    <a href="#model" class="btn">Try a live model</a>
+                </p>
+                <p class="hero-note">Available for collaborations. Based in Ottawa, Canada.</p>
             </div>
-            <a href="#about" class="hero-scroll mono" aria-label="Scroll to about">Scroll <span>↓</span></a>
+            <div class="globe">
+                <canvas id="globe" role="img" aria-label="Globe with the countries Derrick has visited or worked in highlighted in teal, and the world's larger cities as points of light. The countries are listed below."></canvas>
+                <p class="globe-tip" id="globeTip" hidden></p>
+            </div>
+            <div class="footprint">
+                <div>
+                    <p><strong><!-- countryCount -->27<!-- /countryCount --> countries</strong> visited or worked in during my career, across five continents. Pick one, or drag the globe.</p>
+                    <p>I have supported many more remotely, through WHO and UNFPA.</p>
+                </div>
+                <details id="countryList" open>
+                    <summary>List the countries</summary>
+                    <ul id="countryNames"><!-- countryNames --><li><button data-id="008" aria-pressed="false">Albania</button></li><li><button data-id="204" aria-pressed="false">Benin</button></li><li><button data-id="854" aria-pressed="false">Burkina Faso</button></li><li><button data-id="120" aria-pressed="false">Cameroon</button></li><li><button data-id="124" aria-pressed="false">Canada</button></li><li><button data-id="148" aria-pressed="false">Chad</button></li><li><button data-id="384" aria-pressed="false">Côte d&#39;Ivoire</button></li><li><button data-id="214" aria-pressed="false">Dominican Republic</button></li><li><button data-id="180" aria-pressed="false">DR Congo</button></li><li><button data-id="231" aria-pressed="false">Ethiopia</button></li><li><button data-id="266" aria-pressed="false">Gabon</button></li><li><button data-id="270" aria-pressed="false">Gambia</button></li><li><button data-id="288" aria-pressed="false">Ghana</button></li><li><button data-id="404" aria-pressed="false">Kenya</button></li><li><button data-id="450" aria-pressed="false">Madagascar</button></li><li><button data-id="454" aria-pressed="false">Malawi</button></li><li><button data-id="478" aria-pressed="false">Mauritania</button></li><li><button data-id="566" aria-pressed="false">Nigeria</button></li><li><button data-id="600" aria-pressed="false">Paraguay</button></li><li><button data-id="634" aria-pressed="false">Qatar</button></li><li><button data-id="178" aria-pressed="false">Republic of Congo</button></li><li><button data-id="646" aria-pressed="false">Rwanda</button></li><li><button data-id="686" aria-pressed="false">Senegal</button></li><li><button data-id="834" aria-pressed="false">Tanzania</button></li><li><button data-id="764" aria-pressed="false">Thailand</button></li><li><button data-id="768" aria-pressed="false">Togo</button></li><li><button data-id="840" aria-pressed="false">United States</button></li><!-- /countryNames --></ul>
+                </details>
+            </div>
         </section>
 
-        <!-- Marquee -->
-        <div class="marquee" aria-hidden="true">
-            <div class="marquee-track"></div>
-        </div>
+        <section id="about" class="about light">
+            <div class="wrap about-grid">
+                <img class="about-photo" src="images/brand/me.jpg" width="300" height="300" alt="Portrait of Derrick Demeveng">
+                <div class="about-text">
+                    <h2 class="lead">I build the analytics, pipelines and maps that tell decision makers where people are, what they can reach, and where risk concentrates.</h2>
+                    <p>Today I'm Programme Specialist for Geospatial Analysis at <strong>UNFPA</strong>. Before that I spent nearly five years with <strong>WHO's Regional Office for Africa</strong>, first as a geospatial specialist digitising polio environmental surveillance across 47 countries, then as the data management specialist running the regional polio laboratory and surveillance databases. My earlier work covered open spatial data infrastructure, disaster-risk mapping for the World Bank and GIZ, and geodetic surveying in Cameroon.</p>
+                    <p>I hold an MSc in Spatial Data Science from Penn State, a Professional Certificate in Data Engineering from MIT and an MEng in Land Surveying. I work in English and French, and I author <a href="https://plugins.qgis.org/plugins/odkconnector2/" target="_blank" rel="noopener">ODKConnector</a>, a published QGIS plugin.</p>
+                    <p class="clients">Employed at <b>UNFPA</b>, <b>WHO</b> and the <b>Gates Foundation</b>. Project work for the <b>World Bank</b> and <b>GIZ</b>.</p>
+                </div>
+            </div>
+            <dl class="wrap stats">
+                <div><dd>9<sup>+</sup></dd><dt>years of experience</dt></div>
+                <div><dd>47</dd><dt>countries supported at WHO, mostly remotely</dt></div>
+                <div><dd>120<sup>+</sup></dd><dt>countries supported at UNFPA, mostly remotely</dt></div>
+            </dl>
+        </section>
 
-        <!-- About -->
-        <section id="about" class="about section-light">
-            <div class="container">
-                <p class="eyebrow mono reveal">About</p>
-                <div class="about-grid">
-                    <figure class="about-photo reveal-clip">
-                        <img src="images/brand/me.jpg" alt="Portrait of Derrick Demeveng" loading="lazy">
-                    </figure>
-                    <div class="about-text">
-                        <p class="about-lead split-words">I build the analytics, pipelines and maps that tell decision makers where people are, what they can reach, and where risk concentrates.</p>
-                        <p class="reveal">Today I'm Programme Specialist for Geospatial Analysis at <strong>UNFPA</strong>. Before that I spent five years with <strong>WHO's Regional Office for Africa</strong>, first as a GIS analyst for polio surveillance and then as the data analyst running laboratory ETL and data quality for 16 labs across 47 countries. My earlier work covered open spatial data infrastructure, disaster-risk mapping for the World Bank and GIZ, and geodetic surveying in Cameroon.</p>
-                        <p class="reveal">I hold an MSc in Spatial Data Science from Penn State, a Professional Certificate in Data Engineering from MIT and an MEng in Land Surveying. I work in English and French, and I author <a href="https://plugins.qgis.org/plugins/odkconnector2/" target="_blank" rel="noopener" class="link-underline">ODKConnector</a>, a published QGIS plugin.</p>
-                        <div class="about-actions reveal">
-                            <a href="CV_Derrick_Demeven_Spatial_Data_Scientist.pdf" class="btn magnetic" download><span>Download CV</span></a>
-                            <a href="#contact" class="btn btn-ghost magnetic"><span>Get in touch</span></a>
+        <section id="model" class="model dark">
+            <div class="wrap">
+                <div class="model-head">
+                    <h2 class="display">Who can reach<br>a hospital in time?</h2>
+                    <p>This is the kind of question I answer for a living, running live in your browser. Every dot is 2,500 people in Malawi. A dot turns teal when a central or district hospital is within reach. Click the map to add a hospital, or let the model suggest a place for one.</p>
+                </div>
+                <div class="model-bar">
+                    <fieldset id="modeCtl"><legend>Travel by</legend>
+                        <label><input type="radio" name="mode" value="motor" checked><span>Motor transport</span></label>
+                        <label><input type="radio" name="mode" value="walk"><span>Walking</span></label>
+                    </fieldset>
+                    <fieldset id="limitCtl"><legend>Within</legend>
+                        <label><input type="radio" name="limit" value="30"><span>30 min</span></label>
+                        <label><input type="radio" name="limit" value="60" checked><span>1 hour</span></label>
+                        <label><input type="radio" name="limit" value="120"><span>2 hours</span></label>
+                    </fieldset>
+                    <fieldset id="moreCtl"><legend>Hospitals counted</legend>
+                        <label><input type="radio" name="more" value="0" checked><span>Central and district</span></label>
+                        <label><input type="radio" name="more" value="1"><span>Plus mission, rural</span></label>
+                    </fieldset>
+                    <div class="model-actions">
+                        <button class="btn btn-accent" id="suggestBtn" disabled>Suggest a site</button>
+                        <button class="btn" id="resetBtn" disabled>Reset</button>
+                    </div>
+                </div>
+                <noscript><p>The interactive model needs JavaScript. Its method, limits and data sources are described below.</p></noscript>
+                <div class="model-stage">
+                    <div class="model-score" aria-live="polite">
+                        <p class="big"><b id="outPct">–</b><span id="outPctLabel">of people within 1 hour of a central or district hospital</span></p>
+                        <p class="big"><b id="outOff">–</b><span>people still out of reach</span></p>
+                    </div>
+                    <div class="model-map" id="modelMap">
+                        <canvas id="modelCanvas" role="img" aria-label="Dot map of Malawi's population. Dots within the chosen travel time of a hospital are teal, the rest are white."></canvas>
+                        <p class="model-status" id="modelStatus" role="status">Loading 18.4 million people…</p>
+                    </div>
+                    <div class="sites" aria-live="polite"><h3>Your added hospitals</h3><ol id="siteList"></ol><p id="siteEmpty">None yet. Click anywhere in Malawi.</p></div>
+                </div>
+                <details class="model-notes">
+                    <summary>How it works, and what it gets wrong</summary>
+                    <div>
+                        <p><strong>Method.</strong> A least-cost path model over a 1 km travel-speed surface, spreading outward from every hospital, then overlaid on gridded population. &ldquo;Suggest&rdquo; tests the most promising locations, then searches around the winner. Checked against an exhaustive test of every location in four settings, it found the best site in three and came within 0.2% in the fourth.</p>
+                        <p><strong>Which hospitals count matters.</strong> The default is the 26 central and district hospitals. Mission, community and rural hospitals provide much of the care in Malawi, so leaving them out understates access. Adding 20 of them lifts the share of people within 30 minutes from 56% to 67%, and within a two-hour walk from 23% to 31%. The second list is hand-picked and not complete.</p>
+                        <p><strong>What it gets wrong.</strong> The hospitals come from OpenStreetMap, which does not tag the district hospitals in Nsanje and Phalombe. Ask for four sites in a row and the model puts one near each of them. It found real gaps, but in the map data rather than in the health system. That is why checking the facility list comes before any modelling.</p>
+                        <p><strong>Limits.</strong> Motor transport assumes a vehicle is available straight away. There are no seasonal roads, no referral delays and no measure of hospital capacity. This is an independent demo on open data. It is not a UNFPA product and should not be used for planning.</p>
+                        <p><strong>Data.</strong> Population: <a href="https://www.worldpop.org/" target="_blank" rel="noopener">WorldPop</a> 2020 (CC BY 4.0). Travel speed: <a href="https://malariaatlas.org/" target="_blank" rel="noopener">Malaria Atlas Project</a>, Weiss et al. 2020 (CC BY 4.0). Hospitals: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), December 2026.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section id="work" class="work light">
+            <div class="wrap">
+                <h2 class="display">Three roles,<br>one problem space</h2>
+                <p class="intro">My work cuts across analysis, data engineering and spatial science, often in the same project. Pick a role to filter the projects.</p>
+                <div class="roles" id="roleFilters"><!-- roleFilters --><button data-role="spatial" aria-pressed="false">
+                <span class="role-title">Spatial Data Scientist</span>
+                <span class="role-text">I model where things happen and why: accessibility, hotspots, exposure and urbanisation, for public health and population programmes.</span>
+                <span class="role-tools">ArcGIS Pro, QGIS, AccessMod, R (terra, sf), Leaflet, Remote sensing</span>
+                <span class="role-cta">21 projects</span>
+            </button><button data-role="engineer" aria-pressed="false">
+                <span class="role-title">Data Engineer</span>
+                <span class="role-text">I design the pipelines, databases and tools that keep multi-country data flowing: clean, validated and on time.</span>
+                <span class="role-tools">Python, R, PostgreSQL / PostGIS, KNIME, Airflow, ODK</span>
+                <span class="role-cta">11 projects</span>
+            </button><button data-role="analyst" aria-pressed="false">
+                <span class="role-title">Data Analyst</span>
+                <span class="role-text">I turn surveillance, census and survey data into dashboards, indicators and stories that programme teams and executives act on.</span>
+                <span class="role-tools">Power BI, Tableau, R, ggplot2</span>
+                <span class="role-cta">16 projects</span>
+            </button><!-- /roleFilters --></div>
+                <div class="filters">
+                    <label class="search"><span class="sr">Search projects</span><input type="search" id="search" placeholder="Search by tool, place or topic" autocomplete="off"></label>
+                    <div class="topics" id="topicFilters" role="group" aria-label="Filter by topic"></div>
+                </div>
+                <p class="filter-status" id="filterStatus" role="status"></p>
+                <div class="grid" id="projectGrid"><!-- projectGrid -->
+            <a class="card" href="#work/emonc-malawi" data-id="emonc-malawi">
+                <span class="card-media"><img class="fill" src="images/thumbs/emonc-malawi.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>EmONC Accessibility Modelling — Malawi</h3>
+                <p>Real-time geographic accessibility modelling to prioritise Emergency Obstetric and Newborn Care facilities.</p>
+                <p class="card-meta">Spatial Data Scientist, 2025</p>
+            </a>
+            <a class="card" href="#work/polio-lab-etl" data-id="polio-lab-etl">
+                <span class="card-media"><img src="images/thumbs/polio-lab-workflow.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Polio Laboratory ETL — 16 Labs, 47 Countries</h3>
+                <p>Automated R pipelines and validation for regional polio laboratory data.</p>
+                <p class="card-meta">Data Engineer, Data Analyst, 2024</p>
+            </a>
+            <a class="card" href="#work/gis-platform" data-id="gis-platform">
+                <span class="card-media"><span class="cover"><span class="cover-title">Enterprise GIS Monitoring &#38; Cost Plan</span></span></span>
+                <h3>Enterprise GIS Monitoring &#38; Cost Plan</h3>
+                <p>Licensing costs cut by about 70% and hosting costs by about 50% within a year.</p>
+                <p class="card-meta">Data Engineer, Data Analyst</p>
+            </a>
+            <a class="card" href="#work/ssp-exposure" data-id="ssp-exposure">
+                <span class="card-media"><img src="images/thumbs/climate-flood-exposure-nga.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Women of Reproductive Age Exposed to River Floods, Nigeria</h3>
+                <p>Share of women of reproductive age exposed to river flooding, by administrative area, 2025 to 2030.</p>
+                <p class="card-meta">Spatial Data Scientist, Data Engineer, 2025</p>
+            </a>
+            <a class="card" href="#work/odkconnector" data-id="odkconnector">
+                <span class="card-media"><img class="fill" src="images/thumbs/odkconnector-plugin.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>ODKConnector — QGIS Plugin</h3>
+                <p>Published QGIS plugin that pulls ODK forms straight into QGIS.</p>
+                <p class="card-meta">Data Engineer, Spatial Data Scientist, 2022</p>
+            </a>
+            <a class="card" href="#work/dschang" data-id="dschang">
+                <span class="card-media"><img src="images/thumbs/dschang.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Education Accessibility in Dschang, Cameroon</h3>
+                <p>Walking vs motorised travel time to primary and secondary schools.</p>
+                <p class="card-meta">Spatial Data Scientist, 2024</p>
+            </a>
+            <a class="card" href="#work/es-infra" data-id="es-infra">
+                <span class="card-media"><img class="fill" src="images/thumbs/es-world-catalog.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Environmental Surveillance Geospatial Platform</h3>
+                <p>Public catalogue of polio environmental surveillance sites and catchments.</p>
+                <p class="card-meta">Data Engineer, Spatial Data Scientist, 2023</p>
+            </a>
+            <a class="card" href="#work/hotspot" data-id="hotspot">
+                <span class="card-media"><img src="images/thumbs/hotspot.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Water-Related Disease Hotspot Analysis</h3>
+                <p>Statistically significant clusters of reported disease across the WHO African Region.</p>
+                <p class="card-meta">Spatial Data Scientist, 2024</p>
+            </a>
+            <a class="card" href="#work/census-platform" data-id="census-platform">
+                <span class="card-media"><span class="cover"><span class="cover-title">Global Census Monitoring Platform</span></span></span>
+                <h3>Global Census Monitoring Platform</h3>
+                <p>One Power BI view of census timelines, gaps and risks across countries.</p>
+                <p class="card-meta">Data Analyst</p>
+            </a>
+            <a class="card" href="#work/geosm" data-id="geosm">
+                <span class="card-media"><img class="fill" src="images/thumbs/geosm-cameroon.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>GeOSM Open Spatial Data Infrastructure</h3>
+                <p>Scaled an open SDI from 1 to 20 African countries.</p>
+                <p class="card-meta">Data Engineer, 2020</p>
+            </a>
+            <a class="card" href="#work/degurba" data-id="degurba">
+                <span class="card-media"><img src="images/thumbs/degurba-sdg-tutorial.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Degree of Urbanisation (DEGURBA) for SDG Tutorial</h3>
+                <p>A step-by-step tutorial on using DEGURBA to disaggregate SDG indicators by urban and rural areas.</p>
+                <p class="card-meta">Spatial Data Scientist, Data Engineer, 2025</p>
+            </a>
+            <a class="card" href="#work/my-neighbourhood" data-id="my-neighbourhood">
+                <span class="card-media"><img class="fill" src="images/thumbs/my-neighbourhood.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>My Neighbourhood — Reachability App</h3>
+                <p>Click anywhere to compute reachability by time or distance and count nearby facilities.</p>
+                <p class="card-meta">Spatial Data Scientist, 2023</p>
+            </a>
+            <a class="card" href="#work/disease-clusters" data-id="disease-clusters">
+                <span class="card-media"><img src="images/thumbs/disease-clusters.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Disease-Specific Cluster Analysis (2019–2023)</h3>
+                <p>Malaria, diarrhoea, dengue, cholera and typhoid hotspots across Africa.</p>
+                <p class="card-meta">Spatial Data Scientist, 2024</p>
+            </a>
+            <a class="card" href="#work/bivariate" data-id="bivariate">
+                <span class="card-media"><img src="images/thumbs/bivariate.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Bivariate Map: Cases vs Deaths</h3>
+                <p>Where high incidence coincides with high mortality.</p>
+                <p class="card-meta">Spatial Data Scientist, Data Analyst, 2024</p>
+            </a>
+            <a class="card" href="#work/waterborne-cases" data-id="waterborne-cases">
+                <span class="card-media"><img src="images/thumbs/waterborne-cases.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Water-Related Disease Distribution in Africa</h3>
+                <p>Where reported cases concentrate across the region.</p>
+                <p class="card-meta">Spatial Data Scientist, Data Analyst, 2024</p>
+            </a>
+            <a class="card" href="#work/dpt1" data-id="dpt1">
+                <span class="card-media"><img src="images/thumbs/dpt1-coverage-2022.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>DPT1 Vaccination Coverage — WHO AFRO 2022</h3>
+                <p>Persistent inequities in routine immunisation and zero-dose children.</p>
+                <p class="card-meta">Spatial Data Scientist, Data Analyst, 2023</p>
+            </a>
+            <a class="card" href="#work/immunisation-series" data-id="immunisation-series">
+                <span class="card-media"><img src="images/thumbs/mcv1-coverage-2022.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Routine Immunisation &#38; Measles Series</h3>
+                <p>DPT3, MCV1, MCV2 coverage and measles incidence across the African Region.</p>
+                <p class="card-meta">Spatial Data Scientist, Data Analyst, 2023</p>
+            </a>
+            <a class="card" href="#work/es-sites" data-id="es-sites">
+                <span class="card-media"><img src="images/thumbs/es-sites-south-east.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Polio Environmental Surveillance Site Maps</h3>
+                <p>Enterovirus isolation rate per site across WHO AFRO epidemiological blocs.</p>
+                <p class="card-meta">Spatial Data Scientist, 2024</p>
+            </a>
+            <a class="card" href="#work/guinea" data-id="guinea">
+                <span class="card-media"><img src="images/thumbs/guinea-as.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Active Surveillance &#38; Under-15 Population — Guinea</h3>
+                <p>Prioritised ISS/eSURV sites and target population by district.</p>
+                <p class="card-meta">Spatial Data Scientist, 2023</p>
+            </a>
+            <a class="card" href="#work/vegetation" data-id="vegetation">
+                <span class="card-media"><img src="images/thumbs/vegetation.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Vegetation Extraction — Akwa Ibom, Nigeria</h3>
+                <p>Satellite-derived tree cover and contiguous patches ≥ 15 km².</p>
+                <p class="card-meta">Spatial Data Scientist, 2024</p>
+            </a>
+            <a class="card" href="#work/douala-flood" data-id="douala-flood">
+                <span class="card-media"><img class="fill" src="images/thumbs/douala-3d-flood-map.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>3D Participatory Flood Map — Douala</h3>
+                <p>Interactive 3D web map of community-reported flood events.</p>
+                <p class="card-meta">Spatial Data Scientist, 2021</p>
+            </a>
+            <a class="card" href="#work/yaounde-flood" data-id="yaounde-flood">
+                <span class="card-media"><img class="fill" src="images/thumbs/yaounde-flood-map.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Flood Risk Mapping — Yaoundé 5 &#38; 7</h3>
+                <p>Leaflet web map with a custom-tiled basemap of flood-exposed areas.</p>
+                <p class="card-meta">Spatial Data Scientist, 2021</p>
+            </a>
+            <a class="card" href="#work/reliefweb-airflow" data-id="reliefweb-airflow">
+                <span class="card-media"><span class="cover"><span class="flow"><span>ReliefWeb API</span><span>Transform and deduplicate</span><span>Email digest</span></span></span></span>
+                <h3>ReliefWeb Job Pipeline (Airflow)</h3>
+                <p>Daily DAG that pulls NGO jobs in Canada from ReliefWeb and emails a digest.</p>
+                <p class="card-meta">Data Engineer, 2025</p>
+            </a>
+            <a class="card" href="#work/odk2agol" data-id="odk2agol">
+                <span class="card-media"><span class="cover"><span class="flow"><span>ODK submissions</span><span>Python notebook</span><span>ArcGIS Online layer</span></span></span></span>
+                <h3>ODK → ArcGIS Online Sync</h3>
+                <p>Notebook pipeline that publishes ODK submissions as hosted feature layers.</p>
+                <p class="card-meta">Data Engineer, 2021</p>
+            </a>
+            <a class="card" href="#work/arcgis-data-connector" data-id="arcgis-data-connector">
+                <span class="card-media"><img class="fill" src="images/thumbs/arcgis-pro-data-connector.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>ArcGIS Pro Data Connector Tool</h3>
+                <p>An ArcGIS Pro tool that pulls GeOSM (OpenStreetMap-based) data straight into a map.</p>
+                <p class="card-meta">Data Engineer, Spatial Data Scientist, 2021</p>
+            </a>
+            <a class="card" href="#work/clear" data-id="clear">
+                <span class="card-media"><img class="fill" src="images/thumbs/clear-idx-app.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Clear — Total Station Data Cleaner</h3>
+                <p>Cleans and geocodes Leica IDX files; available as a web app.</p>
+                <p class="card-meta">Data Engineer, 2023</p>
+            </a>
+            <a class="card" href="#work/es-dashboard" data-id="es-dashboard">
+                <span class="card-media"><img src="images/thumbs/es-dashboard.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Environmental Surveillance Performance Dashboard</h3>
+                <p>Site coverage, timeliness, sample quality and EV detection, March 2023 to March 2024.</p>
+                <p class="card-meta">Data Analyst, 2024</p>
+            </a>
+            <a class="card" href="#work/birth-death" data-id="birth-death">
+                <span class="card-media"><img src="images/thumbs/birth-death.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Cameroon Birth &#38; Death Rates (1960–2024)</h3>
+                <p>A gradual demographic transition in one chart.</p>
+                <p class="card-meta">Data Analyst, 2025</p>
+            </a>
+            <a class="card" href="#work/dependency" data-id="dependency">
+                <span class="card-media"><img src="images/thumbs/dependency.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>The Weight on Cameroon&#39;s Workers</h3>
+                <p>Dependency ratio and age structure, 1960–2024.</p>
+                <p class="card-meta">Data Analyst, 2025</p>
+            </a>
+            <a class="card" href="#work/hiv" data-id="hiv">
+                <span class="card-media"><img src="images/thumbs/hiv.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>HIV Among Youth 15–24 (1990–2024)</h3>
+                <p>Falling incidence, persistent gender gap.</p>
+                <p class="card-meta">Data Analyst, 2025</p>
+            </a>
+            <a class="card" href="#work/gdp-cemac" data-id="gdp-cemac">
+                <span class="card-media"><img src="images/thumbs/gdp-cemac.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>GDP Growth: Cameroon vs CEMAC</h3>
+                <p>Growth, a 1990s setback and a widening lead, 1960–2024.</p>
+                <p class="card-meta">Data Analyst, 2025</p>
+            </a>
+            <a class="card" href="#work/gdp-regional" data-id="gdp-regional">
+                <span class="card-media"><img src="images/thumbs/gdp-regional.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>GDP Growth: Western &#38; Central Africa</h3>
+                <p>Cameroon among the leading mid-sized economies.</p>
+                <p class="card-meta">Data Analyst, 2025</p>
+            </a>
+            <a class="card" href="#work/gdp-proportional" data-id="gdp-proportional">
+                <span class="card-media"><img src="images/thumbs/gdp-proportional.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Regional GDP — Proportional Symbols (2024)</h3>
+                <p>Economic concentration in Nigeria and a second tier.</p>
+                <p class="card-meta">Data Analyst, Spatial Data Scientist, 2025</p>
+            </a>
+            <a class="card" href="#work/tableau-flood" data-id="tableau-flood">
+                <span class="card-media"><img class="fill" src="images/thumbs/tableau-douala-flood.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Participatory Flood Mapping — Tableau</h3>
+                <p>Interactive Tableau story of community-reported floods in Douala.</p>
+                <p class="card-meta">Data Analyst, 2021</p>
+            </a>
+            <a class="card" href="#work/linkedin-analysis" data-id="linkedin-analysis">
+                <span class="card-media"><img class="fill" src="images/thumbs/linkedin-dashboard.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>LinkedIn Engagement Analysis</h3>
+                <p>What drives reach and engagement on professional content.</p>
+                <p class="card-meta">Data Analyst, 2024</p>
+            </a>
+            <a class="card" href="#work/pacific" data-id="pacific">
+                <span class="card-media"><img src="images/thumbs/pacific.webp" alt="" loading="lazy" decoding="async"></span>
+                <h3>Pacific Ocean Countries</h3>
+                <p>The vast oceanic scale of small island states.</p>
+                <p class="card-meta">Spatial Data Scientist, 2025</p>
+            </a><!-- /projectGrid --></div>
+                <p class="empty" id="gridEmpty" hidden>No project matches. <button id="clearFilters">Clear the filters</button></p>
+                <p class="more"><button class="btn" id="showAll" hidden></button></p>
+            </div>
+        </section>
+
+        <section id="experience" class="experience grey">
+            <div class="wrap">
+                <h2 class="display">Where I've worked</h2>
+                <div id="timeline"><!-- timeline -->
+            <details class="job" open>
+                <summary>
+                    <img src="images/brand/unfpa.png" alt="" width="48" height="48" loading="lazy">
+                    <span class="job-title">Programme Specialist, Geospatial Analysis</span>
+                    <span class="job-org">United Nations Population Fund (UNFPA)</span>
+                    <span class="job-period">Mar 2025 to Present</span>
+                </summary>
+                <div>
+                    
+                    <p>I lead the design and operation of geospatial and data analytics frameworks for population intelligence, service accessibility and vulnerability analysis across UNFPA&#39;s global programmes.</p>
+                    <ul><li>Delivered real-time accessibility modelling for Malawi&#39;s EmONC prioritisation.</li><li>Built an SSP population exposure model combining WorldPop scenarios with DEGURBA.</li><li>Supported the DEGURBA rollout with NSOs in Rwanda, Tanzania, Paraguay, Ghana and the Dominican Republic.</li><li>Architected an enterprise GIS monitoring system and cost plan that cut licensing costs by ~70% and hosting costs by ~50%.</li><li>Developed a global census monitoring platform in Power BI.</li><li>Trained 50+ regional trainers from 20+ countries; guided census and survey data integration into the UNFPA Population Data Portal.</li></ul>
+                </div>
+            </details>
+            <details class="job">
+                <summary>
+                    <img src="images/brand/WHO.jpg" alt="" width="48" height="48" loading="lazy">
+                    <span class="job-title">Data Management Specialist</span>
+                    <span class="job-org">World Health Organization, Regional Office for Africa</span>
+                    <span class="job-period">Feb 2024 to Mar 2025</span>
+                </summary>
+                <div>
+                    <p class="job-place">Republic of the Congo</p>
+                    
+                    <ul><li>Managed the regional Polio Laboratory and Surveillance databases, covering Acute Flaccid Paralysis (AFP) and Environmental Surveillance (ES) data from member states and the regional polio laboratory network.</li><li>Designed and implemented ETL pipelines to automate quality assurance and harmonisation of laboratory and surveillance data, with documented workflows for reproducibility and continuity.</li><li>Provided technical leadership in the design, testing and regional rollout of WebIFA (Web Information for Action), the web platform that replaced EpiInfo for polio laboratory and surveillance data management.</li><li>Coordinated monthly data reconciliation reviews between national surveillance programmes and polio laboratories, resolving discrepancies and strengthening consistency across the regional network.</li><li>Produced weekly regional situation analyses of laboratory and surveillance performance indicators, informing outbreak response and surveillance review strategies across member states.</li></ul>
+                </div>
+            </details>
+            <details class="job">
+                <summary>
+                    <img src="images/brand/WHO.jpg" alt="" width="48" height="48" loading="lazy">
+                    <span class="job-title">Geospatial Specialist</span>
+                    <span class="job-org">World Health Organization, Regional Office for Africa</span>
+                    <span class="job-period">Jun 2020 to Feb 2024</span>
+                </summary>
+                <div>
+                    <p class="job-place">Republic of the Congo</p>
+                    
+                    <ul><li>Led the digitisation of the polio environmental surveillance system across 47 countries, covering system design, country training on digital data collection, and a near real time indicator dashboard to support programme decisions.</li><li>Led the use of GIS in the planning, field monitoring and reporting of polio supplementary immunization activities (SIAs), helping teams find and reach missed settlements.</li><li>Conducted geospatial cluster analysis to identify outbreak hotspots and guide preparedness and response planning.</li><li>Managed the regional Environmental Surveillance Geospatial Catalogue, the authoritative reference for sampling site locations and metadata.</li><li>Prepared donor reports on programme activities and results, translating technical progress into evidence for funding partners.</li></ul>
+                </div>
+            </details>
+            <details class="job">
+                <summary>
+                    <img src="images/brand/gates_foundation.png" alt="" width="48" height="48" loading="lazy">
+                    <span class="job-title">Geospatial Specialist</span>
+                    <span class="job-org">Gates Foundation</span>
+                    <span class="job-period">Jun 2020 to Dec 2020</span>
+                </summary>
+                <div>
+                    <p class="job-place">Cameroon</p>
+                    
+                    <ul><li>Led the digitisation of the polio environmental surveillance system, covering system design, country training on digital data collection, and a near real time indicator dashboard.</li><li>Prepared donor reports on programme activities and results, translating technical progress into evidence for funding partners.</li></ul>
+                </div>
+            </details>
+            <details class="job">
+                <summary>
+                    <img src="images/brand/SOGEFI2.jpg" alt="" width="48" height="48" loading="lazy">
+                    <span class="job-title">Geospatial Project Manager</span>
+                    <span class="job-org">SOGEFI Ingénierie Géomatique</span>
+                    <span class="job-period">Aug 2019 to Dec 2020</span>
+                </summary>
+                <div>
+                    <p class="job-place">Cameroon</p>
+                    <p>I led geospatial data infrastructure and analytics for development, humanitarian and infrastructure projects.</p>
+                    <ul><li>Scaled the GeOSM open SDI from 1 to 20 African countries (PostGIS, QGIS Server).</li><li>Disaster risk reduction analyses for the World Bank and GIZ: flood risk, accessibility, exposure.</li><li>Designed a QField/ODK community data collection framework the World Bank recognised as cost effective and scalable.</li></ul>
+                </div>
+            </details>
+            <details class="job">
+                <summary>
+                    <img src="images/brand/SGDS_International.png" alt="" width="48" height="48" loading="lazy">
+                    <span class="job-title">Survey Engineer</span>
+                    <span class="job-org">SGDS International</span>
+                    <span class="job-period">Sep 2018 to Aug 2019</span>
+                </summary>
+                <div>
+                    <p class="job-place">Cameroon</p>
+                    <p>Led GNSS geodetic network extension in Cameroon, strengthening the national spatial reference system used for engineering and mapping.</p>
+                    
+                </div>
+            </details>
+            <details class="job">
+                <summary>
+                    <span class="job-dot" aria-hidden="true"></span>
+                    <span class="job-title">Survey Engineer</span>
+                    <span class="job-org">Group Galant and Friends (GGF)</span>
+                    <span class="job-period">Sep 2017 to Aug 2018</span>
+                </summary>
+                <div>
+                    <p class="job-place">Cameroon</p>
+                    <p>Led topographic and drone surveys for road, bridge and urban projects, covering more than 200 km of road corridors and 150+ hours of drone mapping, producing the elevation models and orthomosaics used in engineering design.</p>
+                    
+                </div>
+            </details>
+            <details class="job">
+                <summary>
+                    <span class="job-dot" aria-hidden="true"></span>
+                    <span class="job-title">Contributor (internship)</span>
+                    <span class="job-org">OpenStreetMap Foundation</span>
+                    <span class="job-period">2016 to 2020</span>
+                </summary>
+                <div>
+                    <p class="job-place">Yaoundé, Cameroon</p>
+                    <p>Mapped land cover through supervised classification of Sentinel 2 satellite imagery and contributed the results to OpenStreetMap, building a national basemap that open data users and digital innovators can build on.</p>
+                    
+                </div>
+            </details><!-- /timeline --></div>
+            </div>
+        </section>
+
+        <section id="research" class="research light">
+            <div class="wrap">
+                <div class="split">
+                    <div>
+                        <h2 class="display">Publications</h2>
+                        <p><a href="https://www.researchgate.net/profile/Derrick-Demeveng" target="_blank" rel="noopener">All on ResearchGate</a></p>
+                    </div>
+                    <ul class="pubs" id="pubList"><!-- pubList -->
+            <li><a href="https://www.researchgate.net/publication/394056317_Harnessing_laboratory_data_for_poliovirus_eradication_contributions_of_the_Africa_regional_polio_laboratory_data_management_team_2022_-_2024" target="_blank" rel="noopener">
+                <b>Harnessing laboratory data for poliovirus eradication</b><span>Contributions of the Africa regional polio laboratory data management team, 2022–2024</span><span>Journal article, 2024</span>
+            </a></li>
+            <li><a href="https://doi.org/10.1371/journal.pone.0307001" target="_blank" rel="noopener">
+                <b>Geographic information system and information visualization capacity building</b><span>Polio eradication and challenges in the COVID-19 era for WHO&#39;s African region</span><span>PLOS ONE, 2024</span>
+            </a></li>
+            <li><a href="https://doi.org/10.4081/gh.2025.1365" target="_blank" rel="noopener">
+                <b>Mapping livestock systems, bovine and caprine diseases in Mayo-Kebbi Ouest Province, Chad</b><span>Geospatial Health, 2025</span>
+            </a></li>
+            <li><a href="https://www.researchgate.net/publication/367562710_Modelling_Geographic_Accessibility_of_Primary_Health_Care_Facilities_in_Bauchi_Local_Government_Area" target="_blank" rel="noopener">
+                <b>Modelling geographic accessibility of primary health care facilities in Bauchi LGA</b><span>Texila International Journal of Academic Research, 2023</span>
+            </a></li>
+            <li><a href="https://www.researchgate.net/publication/383155831_Space-time_analysis_of_poliovirus_outbreak_in_the_African_region_using_Kulldorff%27s_scan_statistics_and_Emerging_hotspot_analysis" target="_blank" rel="noopener">
+                <b>Space-time analysis of poliovirus outbreak in the African region</b><span>Kulldorff&#39;s scan statistics and emerging hotspot analysis</span><span>MSc thesis, Penn State, 2023</span>
+            </a></li>
+            <li><a href="https://www.researchgate.net/publication/373071609_ESTIMATION_OF_LAND_SUBSIDENCE_USING_MULTITEMPORAL_SYNTHETIC_APETURE_RADAR_INTERFEROMETRY_AND_GNSS_DATA" target="_blank" rel="noopener">
+                <b>Estimation of land subsidence using multitemporal SAR interferometry and GNSS data</b><span>MEng thesis, ENSTP Yaoundé, 2017</span>
+            </a></li><!-- /pubList --></ul>
+                </div>
+                <div class="split">
+                    <h2 class="display">Education</h2>
+                    <div>
+                        <ul class="edu" id="eduList"><!-- eduList -->
+            <li><b><span class="keep-case">MSc</span>, Spatial Data Science</b><time>2023</time><span>with Graduate Certificate in Geospatial Programming &#38; Web Map Development. Pennsylvania State University, USA</span></li>
+            <li><b>Professional Certificate, Data Engineering</b><time>2025</time><span>Massachusetts Institute of Technology, USA</span></li>
+            <li><b><span class="keep-case">MEng</span>, Land Surveying</b><time>2017</time><span>National Advanced School of Public Works, Cameroon</span></li><!-- /eduList --></ul>
+                        <div class="certs">
+                            <div><h3>Certifications</h3><ul id="certList"><!-- certList --><li>Monitoring &#38; Evaluation — ITCILO</li><li>Introduction to Big Data — UC San Diego</li><li>Machine Learning — Stanford</li><li>TensorFlow for AI &#38; ML — DeepLearning.AI</li><!-- /certList --></ul></div>
+                            <div><h3>Awards</h3><ul id="awardList"><!-- awardList --><li>Esri Special Achievement in GIS (SAG) Award — 2024</li><li>African Young Surveyor — International Federation of Surveyors (FIG), 2019</li><li>FIG Foundation Grant — 2019</li><!-- /awardList --></ul></div>
                         </div>
                     </div>
                 </div>
-
-                <dl class="stats">
-                    <div class="stat"><dt class="mono">Years of experience</dt><dd><span class="count" data-to="9">0</span><sup>+</sup></dd></div>
-                    <div class="stat"><dt class="mono">Countries in WHO AFRO surveillance</dt><dd><span class="count" data-to="47">0</span></dd></div>
-                    <div class="stat"><dt class="mono">Countries in UNFPA programmes</dt><dd><span class="count" data-to="120">0</span><sup>+</sup></dd></div>
-                </dl>
             </div>
         </section>
 
-        <!-- Disciplines -->
-        <section id="disciplines" class="disciplines section-dark">
-            <div class="container">
-                <p class="eyebrow mono reveal">Disciplines</p>
-                <h2 class="display split-lines">Three roles,<br>one problem space.</h2>
-                <p class="section-intro reveal">My work cuts across analysis, data engineering and spatial science, often in the same project. Pick a lens to filter the work.</p>
-            </div>
-            <div class="discipline-list" id="disciplineList"><!-- rendered by main.js --></div>
-        </section>
-
-        <!-- All work -->
-        <section id="all-work" class="all-work section-light">
-            <div class="container">
-                <div class="section-head section-head-row">
-                    <div>
-                        <p class="eyebrow mono reveal">Projects</p>
-                        <h2 class="display-sm split-lines">All projects</h2>
-                    </div>
-                    <div class="filters" role="toolbar" aria-label="Filter projects">
-                        <div class="filter-group" id="roleFilters"></div>
-                        <div class="filter-group filter-group-sm" id="topicFilters"></div>
-                    </div>
-                </div>
-                <p class="filter-status mono" id="filterStatus" aria-live="polite"></p>
-                <div class="grid" id="projectGrid"><!-- rendered by main.js --></div>
-                <noscript><p>The project index needs JavaScript. Browse the code on <a href="https://github.com/DemevengDerrick">GitHub</a>.</p></noscript>
-            </div>
-        </section>
-
-        <!-- Experience -->
-        <section id="experience" class="experience section-grey">
-            <div class="container">
-                <p class="eyebrow mono reveal">Experience</p>
-                <h2 class="display split-lines">Where I've<br>worked</h2>
-                <div class="timeline" id="timeline"><!-- rendered by main.js --></div>
-            </div>
-        </section>
-
-        <!-- Research -->
-        <section id="research" class="research section-light">
-            <div class="container">
-                <div class="research-grid">
-                    <div>
-                        <p class="eyebrow mono reveal">Research</p>
-                        <h2 class="display-sm split-lines">Publications</h2>
-                        <a href="https://www.researchgate.net/profile/Derrick-Demeveng" target="_blank" rel="noopener" class="link-underline mono reveal">All on ResearchGate ↗</a>
-                    </div>
-                    <ul class="pub-list" id="pubList"><!-- rendered by main.js --></ul>
-                </div>
-
-                <div class="research-grid edu-block">
-                    <div>
-                        <p class="eyebrow mono reveal">Education</p>
-                        <h2 class="display-sm split-lines">Learning</h2>
-                    </div>
-                    <div>
-                        <ul class="edu-list" id="eduList"></ul>
-                        <div class="cert-cols">
-                            <div class="reveal">
-                                <h3 class="mono small-head">Certifications</h3>
-                                <ul class="plain-list" id="certList"></ul>
-                            </div>
-                            <div class="reveal">
-                                <h3 class="mono small-head">Awards</h3>
-                                <ul class="plain-list" id="awardList"></ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <section id="archive" class="archive grey">
+            <div class="wrap">
+                <h2 class="display">Where the craft started</h2>
+                <p class="intro">Web maps and cartography exercises from the Penn State GIS programme.</p>
+                <ul class="archive-maps"><!-- archiveBest --><li><button data-src="images/archive/lab3.jpg" data-title="US 2019 Census — Dot Density" data-kind="Cartography">
+                <img src="images/thumbs/archive-lab3.webp" alt="" loading="lazy" decoding="async"><span>US 2019 Census — Dot Density</span>
+            </button></li><li><button data-src="images/archive/layout-1.jpg" data-title="Departure Flights from Heathrow" data-kind="Flow mapping">
+                <img src="images/thumbs/archive-layout-1.webp" alt="" loading="lazy" decoding="async"><span>Departure Flights from Heathrow</span>
+            </button></li><li><button data-src="images/archive/layout-1b.jpg" data-title="Paradise Valley Trail Run" data-kind="Terrain &#38; profile">
+                <img src="images/thumbs/archive-layout-1b.webp" alt="" loading="lazy" decoding="async"><span>Paradise Valley Trail Run</span>
+            </button></li><li><button data-src="images/archive/happiness-gdp.jpg" data-title="World Happiness — GDP per Person" data-kind="Thematic series">
+                <img src="images/thumbs/archive-happiness-gdp.webp" alt="" loading="lazy" decoding="async"><span>World Happiness — GDP per Person</span>
+            </button></li><!-- /archiveBest --></ul>
+                <details>
+                    <summary>More early maps and web maps</summary>
+                    <ul class="archive-maps"><!-- archiveMore --><li><button data-src="images/archive/lab2.jpg" data-title="Gray-scale Map of Lake Charles, Louisiana" data-kind="Cartography">
+                <img src="images/thumbs/archive-lab2.webp" alt="" loading="lazy" decoding="async"><span>Gray-scale Map of Lake Charles, Louisiana</span>
+            </button></li><li><button data-src="images/archive/dot-density.jpg" data-title="US 2019 Census — Proportional Symbols" data-kind="Cartography">
+                <img src="images/thumbs/archive-dot-density.webp" alt="" loading="lazy" decoding="async"><span>US 2019 Census — Proportional Symbols</span>
+            </button></li><li><button data-src="images/archive/layout-11.jpg" data-title="Heathrow Flights by Time of Day" data-kind="Flow mapping">
+                <img src="images/thumbs/archive-layout-11.webp" alt="" loading="lazy" decoding="async"><span>Heathrow Flights by Time of Day</span>
+            </button></li><li><button data-src="images/archive/layout-12.jpg" data-title="Heathrow to Popular Destinations" data-kind="Flow mapping">
+                <img src="images/thumbs/archive-layout-12.webp" alt="" loading="lazy" decoding="async"><span>Heathrow to Popular Destinations</span>
+            </button></li><li><button data-src="images/archive/sequential.jpg" data-title="New England Health Insurance Rate" data-kind="Sequential choropleth">
+                <img src="images/thumbs/archive-sequential.webp" alt="" loading="lazy" decoding="async"><span>New England Health Insurance Rate</span>
+            </button></li><li><button data-src="images/archive/divergent.jpg" data-title="Diverging Choropleth" data-kind="Diverging scheme">
+                <img src="images/thumbs/archive-divergent.webp" alt="" loading="lazy" decoding="async"><span>Diverging Choropleth</span>
+            </button></li><li><button data-src="images/archive/happiness-generosity.jpg" data-title="World Happiness — Generosity" data-kind="Thematic series">
+                <img src="images/thumbs/archive-happiness-generosity.webp" alt="" loading="lazy" decoding="async"><span>World Happiness — Generosity</span>
+            </button></li><li><button data-src="images/archive/happiness-freedom.jpg" data-title="World Happiness — Freedom to Make Choices" data-kind="Thematic series">
+                <img src="images/thumbs/archive-happiness-freedom.webp" alt="" loading="lazy" decoding="async"><span>World Happiness — Freedom to Make Choices</span>
+            </button></li><li><button data-src="images/archive/happiness-social-support.jpg" data-title="World Happiness — Social Support" data-kind="Thematic series">
+                <img src="images/thumbs/archive-happiness-social-support.webp" alt="" loading="lazy" decoding="async"><span>World Happiness — Social Support</span>
+            </button></li><!-- /archiveMore --></ul>
+                    <ul class="archive-links"><!-- archiveLinks --><li><a href="https://demevengderrick.github.io/MIB/" target="_blank" rel="noopener">Message in a Bottle</a> <span>ArcGIS JS API</span></li><li><a href="https://demevengderrick.github.io/lesson1/" target="_blank" rel="noopener">ArcGIS Online Web Map</a> <span>ArcGIS Online</span></li><li><a href="https://pennstate.maps.arcgis.com/apps/View/index.html?webmap=7b7e5d79bf5a47ee9fb5d66fe76c8272" target="_blank" rel="noopener">Cameroon OpenStreetMap Data</a> <span>ArcGIS Online</span></li><!-- /archiveLinks --></ul>
+                </details>
             </div>
         </section>
 
-        <!-- Countries -->
-        <section id="countries" class="countries section-dark">
-            <div class="container">
-                <div class="section-head section-head-row">
-                    <div>
-                        <p class="eyebrow mono reveal">Footprint</p>
-                        <h2 class="display-sm split-lines">Countries<br>worked in</h2>
-                    </div>
-                    <p class="countries-count reveal"><span class="count" data-to="26">0</span><span class="mono">countries · 5 continents</span></p>
-                </div>
-                <div class="map-wrap reveal">
-                    <div id="countriesMap" class="countries-map" role="img" aria-label="World map highlighting the countries Derrick has worked in"></div>
-                </div>
-                <p class="country-names mono" id="countryNames"></p>
+        <section id="contact" class="contact dark">
+            <div class="wrap">
+                <h2><a href="mailto:demeveng@gmail.com">Let's talk</a></h2>
+                <p class="contact-lede">Working on population, climate or access to services? Tell me where, and what you need to decide.</p>
+                <p class="actions">
+                    <a class="btn btn-accent" href="mailto:demeveng@gmail.com">demeveng@gmail.com</a>
+                    <button class="btn" id="copyEmail">Copy address</button>
+                </p>
             </div>
-        </section>
-
-        <!-- Archive -->
-        <section id="archive" class="archive section-grey">
-            <div class="container">
-                <div class="section-head section-head-row">
-                    <div>
-                        <p class="eyebrow mono reveal">Archive</p>
-                        <h2 class="display-sm split-lines">Earlier &amp;<br>academic work</h2>
-                    </div>
-                    <p class="section-intro reveal">Web maps and cartography exercises from the Penn State GIS programme: where the craft started.</p>
-                </div>
-                <ul class="archive-list" id="archiveList"></ul>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="contact section-dark">
-            <div class="container">
-                <p class="eyebrow mono reveal">Contact</p>
-                <a href="mailto:demeveng@gmail.com" class="contact-big" aria-label="Email demeveng@gmail.com">
-                    <span class="line"><span class="line-inner">Let's</span></span>
-                    <span class="line"><span class="line-inner">talk <em>↗</em></span></span>
-                </a>
-                <div class="contact-grid">
-                    <div>
-                        <p class="mono small-head">Email</p>
-                        <a href="mailto:demeveng@gmail.com" class="link-underline">demeveng@gmail.com</a>
-                    </div>
-                    <div>
-                        <p class="mono small-head">Based in</p>
-                        <p>Ottawa, Canada</p>
-                    </div>
-                    <div>
-                        <p class="mono small-head">Elsewhere</p>
-                        <ul class="social">
-                            <li><a href="https://linkedin.com/in/demeveng-derrick" target="_blank" rel="noopener" class="link-underline">LinkedIn</a></li>
-                            <li><a href="https://github.com/DemevengDerrick" target="_blank" rel="noopener" class="link-underline">GitHub</a></li>
-                            <li><a href="https://www.researchgate.net/profile/Derrick-Demeveng" target="_blank" rel="noopener" class="link-underline">ResearchGate</a></li>
-                            <li><a href="https://x.com/demeveng" target="_blank" rel="noopener" class="link-underline">X</a></li>
-                        </ul>
-                    </div>
-                    <div>
-                        <p class="mono small-head">Résumé</p>
-                        <a href="CV_Derrick_Demeven_Spatial_Data_Scientist.pdf" class="link-underline" download>Download CV (PDF) ↓</a>
-                    </div>
-                </div>
-            </div>
-            <footer class="footer mono">
-                <span>© <span id="year">2026</span> Derrick Demeveng</span>
-                <span>Designed &amp; built in plain HTML, CSS &amp; JS</span>
-                <a href="#home" class="link-underline">Back to top ↑</a>
+            <footer class="wrap">
+                <span>&copy; <span id="year">2026</span> Derrick Demeveng, Ottawa, Canada</span>
+                <ul>
+                    <li><a href="https://linkedin.com/in/demeveng-derrick" target="_blank" rel="me noopener">LinkedIn</a></li>
+                    <li><a href="https://github.com/DemevengDerrick" target="_blank" rel="me noopener">GitHub</a></li>
+                    <li><a href="https://www.researchgate.net/profile/Derrick-Demeveng" target="_blank" rel="me noopener">ResearchGate</a></li>
+                    <li><a href="https://x.com/demeveng" target="_blank" rel="me noopener">X</a></li>
+                </ul>
+                <span>Boundaries and cities: Natural Earth</span>
             </footer>
         </section>
     </main>
 
-    <!-- Project modal -->
-    <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-        <div class="modal-backdrop" data-close></div>
-        <article class="modal-panel" data-lenis-prevent>
-            <button class="modal-close" data-close aria-label="Close">×</button>
-            <div class="modal-media" id="modalMedia"></div>
-            <div class="modal-body">
-                <p class="mono modal-kicker" id="modalKicker"></p>
-                <h2 id="modalTitle"></h2>
-                <p id="modalDesc"></p>
-                <ul class="chips" id="modalTools"></ul>
-                <div class="modal-links" id="modalLinks"></div>
-            </div>
-            <div class="modal-more" id="modalMore"></div>
-        </article>
-    </div>
+    <dialog class="project" id="projectDialog" aria-labelledby="pTitle">
+        <div class="project-bar">
+            <button id="pPrev">Previous</button>
+            <button id="pNext">Next</button>
+            <button id="pCopy">Copy link</button>
+            <button id="pClose">Close</button>
+        </div>
+        <div class="project-body">
+            <h2 id="pTitle" tabindex="-1"></h2>
+            <p class="project-meta" id="pMeta"></p>
+            <div id="pMedia"></div>
+            <p id="pDesc"></p>
+            <dl id="pBrief"></dl>
+            <p class="actions" id="pLinks"></p>
+            <h3>Tools</h3>
+            <p id="pTools"></p>
+            <div id="pMore"></div>
+        </div>
+    </dialog>
 
-    <!-- Lightbox for archive images -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
-        <button class="modal-close" data-close aria-label="Close">×</button>
-        <figure><img alt=""><figcaption class="mono"></figcaption></figure>
-    </div>
+    <dialog class="lightbox" id="lightbox" aria-label="Map preview">
+        <button id="lClose">Close</button>
+        <figure><img alt=""><figcaption></figcaption></figure>
+    </dialog>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
     <script src="js/data.js" defer></script>
+    <script src="js/render.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/model.js" defer></script>
+    <script src="js/vendor/d3-array.min.js" defer></script>
+    <script src="js/vendor/d3-geo.min.js" defer></script>
+    <script src="js/vendor/topojson-client.min.js" defer></script>
+    <script src="js/globe.js" defer></script>
 </body>
 </html>
